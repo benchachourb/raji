@@ -1,3 +1,4 @@
+import { swap } from '../assets/moves.js';
 import { $, download, el, icon, start, store } from '../assets/base.js';
 import { pack, unpack } from '../assets/pack.js';
 import { isRight, makeQuiz } from './study/quiz.js';
@@ -202,7 +203,7 @@ addEventListener('keydown', (e) => {
 });
 function render() {
   const pages = { home, edit, deck: deckPage, study: studyPage, quiz: quizPage, exercises: exercises.pick, exercise: exercises.run };
-  $('#app').replaceChildren(...pages[view.page]().flat().filter(Boolean));
+  swap($('#app'), pages[view.page]().flat().filter(Boolean), [view.page, view.id, view.now, view.queue?.length].join());
 }
 load();
 try { localStorage.removeItem('raji-groq'); } catch { /* storage is blocked */ } // an earlier version kept a personal key here

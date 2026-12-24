@@ -26,3 +26,4 @@ details summary{cursor:pointer;font-weight:700}details .task{margin-top:12px}
 .levels{gap:0}.levels span{margin-inline-end:12px}.levels button{border-radius:0;margin-inline-start:-1px}.levels button:first-of-type{border-start-start-radius:var(--r);border-end-start-radius:var(--r)}.levels button:last-of-type{border-start-end-radius:var(--r);border-end-end-radius:var(--r)}
 .kinds button:focus-visible,.subjects button:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
 [dir=rtl] .subjects small[dir=ltr]{text-align:right}
+.study .back,.grades{animation:rise .25s ease-out}
