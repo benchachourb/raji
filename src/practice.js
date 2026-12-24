@@ -34,14 +34,14 @@ export function practice({ view, go, render, lang, count }) {
   function pick() {
     const subject = SUBJECTS.find((s) => s.id === view().subject), done = results();
     return [el('div', { className: 'row between' }, el('div', {}, el('h1', { textContent: say(subject.name) }), lang() === 'ar' && el('p', { className: 'muted', dir: 'ltr', style: 'text-align:start', textContent: subject.fr })), button(t().home, () => go({ page: 'home' }))),
-      el('div', { className: 'row', role: 'group', 'aria-label': t().level }, el('span', { className: 'muted', textContent: t().level }), t().levels.map((name, i) => el('button', { type: 'button', 'aria-pressed': String(level() === i + 1), onclick: () => { store.set('raji-level', i + 1); render(); document.querySelector('#app [aria-pressed=true]').focus(); } }, name))),
+      el('div', { className: 'row levels', role: 'group', 'aria-label': t().level }, el('span', { className: 'muted', textContent: t().level }), t().levels.map((name, i) => el('button', { type: 'button', 'aria-pressed': String(level() === i + 1), onclick: () => { store.set('raji-level', i + 1); render(); document.querySelector('#app [aria-pressed=true]').focus(); } }, name))),
       el('p', { className: 'muted small', textContent: t().follow }),
       button(t().finalExam, () => beginExam(subject.id, ''), 'primary'),
-      subject.parts.map((part, i) => el('section', { className: 'stack part' }, el('div', { className: 'row between' }, el('h2', {}, `${t().semester[i]} `, el('small', { dir: 'ltr', textContent: part.name })), button(t().mix, () => begin(subject.id, part.name), i ? '' : 'primary')),
-        el('div', { className: 'row' }, button(t().exam, () => beginExam(subject.id, part.name), 'primary'), el('span', { className: 'muted small', textContent: t().examNote })),
+      subject.parts.map((part, i) => el('section', { className: 'stack part' }, el('div', { className: 'row between' }, el('h2', {}, `${t().semester[i]} `, el('small', { dir: 'ltr', textContent: part.name })), button(t().mix, () => begin(subject.id, part.name))),
+        el('div', { className: 'row' }, button(t().exam, () => beginExam(subject.id, part.name)), el('span', { className: 'muted small', textContent: t().examNote })),
         part.chapters.map((c, n) => el('div', { className: 'chapter' }, el('h3', {}, `${n + 1}. ${say(c.name)}`, lang() === 'ar' && el('small', { dir: 'ltr', lang: 'fr', textContent: c.fr })),
           el('div', { className: 'kinds' }, c.types.map(([id, name]) => el('button', { type: 'button', onclick: () => begin(subject.id, id) }, say(name), Array.isArray(done[id]) && el('small', { textContent: t().done(...done[id]) })))),
-          c.problems?.map(([id, name]) => button(`${t().full} ${say(name)}`, () => begin(subject.id, id), 'primary')))))) ];
+          c.problems?.map(([id, name]) => button(`${t().full} ${say(name)}`, () => begin(subject.id, id))))))) ];
   }
 
   function record(ex, right) {
