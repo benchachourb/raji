@@ -2,7 +2,7 @@
 // No page code here, so it can be tested with Node. An exercise: { ask, show, kind, answer, options?, steps: [[text, ...lines]] }.
 import { bitsOf, pick, readBoolean, shuffle } from './maths.js';
 import { T, range } from './kit.js';
-import { plainDigits } from './study.js';
+import { plainDigits } from '../study/study.js';
 import { machine } from './machine.js';
 import { algo } from './algo.js';
 import { analysis } from './analysis.js';

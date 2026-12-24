@@ -1,10 +1,10 @@
 import { tiltOf } from '../assets/image.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { isRight, makeQuiz, plain } from '../quiz.js';
-import { addDays, cleanDeck, forecast, joinLines, makeCards, newCard, review, streak } from '../study.js';
-import { cutLines, lettersOf, lineInput, sureOf } from '../hand.js';
-import { listen, punctuate } from '../speech.js';
+import { isRight, makeQuiz, plain } from '../src/study/quiz.js';
+import { addDays, cleanDeck, forecast, joinLines, makeCards, newCard, review, streak } from '../src/study/study.js';
+import { cutLines, lettersOf, lineInput, sureOf } from '../src/input/hand.js';
+import { listen, punctuate } from '../src/input/speech.js';
 
 test('raji: makes cards from each kind of line', () => {
   const cards = makeCards(['س: ما عاصمة الجزائر؟', 'ج: مدينة الجزائر', 'التركيب الضوئي: عملية تصنع بها النباتات غذاءها', 'الخلية هي أصغر وحدة في الكائن الحي.', '1. استقلت الجزائر في 5 جويلية 1962.', 'Water boils at 99.5 degrees here', 'The cell is the smallest unit of life', 'La cellule est la plus petite unité', 'المصادر:', 'قصير'].join('\n'));

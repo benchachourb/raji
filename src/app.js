@@ -1,9 +1,9 @@
-import { $, download, el, icon, start, store } from './assets/base.js';
-import { pack, unpack } from './assets/pack.js';
-import { isRight, makeQuiz } from './quiz.js';
+import { $, download, el, icon, start, store } from '../assets/base.js';
+import { pack, unpack } from '../assets/pack.js';
+import { isRight, makeQuiz } from './study/quiz.js';
 import { practice } from './practice.js';
-import { listen } from './speech.js';
-import { cleanDeck, dayOf, daysBetween, dueCards, forecast, makeCards, newCard, review, streak } from './study.js';
+import { listen } from './input/speech.js';
+import { cleanDeck, dayOf, daysBetween, dueCards, forecast, makeCards, newCard, review, streak } from './study/study.js';
 
 const TEXTS = {
   ar: { title: 'راجع', heading: 'صوّر درسك، وراجعه قبل أن تنساه', intro: 'يحوّل راجع الدرس إلى بطاقات أسئلة وكويز، ثم يعرض كل بطاقة في اليوم المناسب: الصعبة تعود بسرعة، والسهلة تبتعد.', due: 'للمراجعة اليوم', total: 'كل البطاقات', streak: 'أيام متتالية',
@@ -106,7 +106,7 @@ async function read(files, languages) {
   busy = true; reading = t.loading; refresh();
   await saver;
   try {
-    const { readPhotos } = await import('./read.js'), pages = await readPhotos(files, languages, (page, share) => say(t.reading(Math.min(page + 1, files.length), files.length, Math.round(share * 100))));
+    const { readPhotos } = await import('./input/read.js'), pages = await readPhotos(files, languages, (page, share) => say(t.reading(Math.min(page + 1, files.length), files.length, Math.round(share * 100))));
     const found = pages.filter((p) => p.confidence >= 55).map((p) => p.text).filter(Boolean), failed = pages.map((p) => p.failed).filter(Boolean);
     if (found.length) { draft.text = [draft.text.trim(), ...found].filter(Boolean).join('\n').slice(0, 60000); draft.name ||= t.photoLesson; }
     reading = [found.length ? (languages === 'hand' ? t.handDone : t.readDone) : t.nothing, pages.some((p) => p.confidence < 75) && (languages === 'hand' ? t.handUnsure : t.unsure), pages.some((p) => p.skipped) && t.skipped(pages.reduce((n, p) => n + (p.skipped ?? 0), 0)), failed.length > 0 && `${t.unreadable} ${failed.join('، ')}`].filter(Boolean).join(' ');

@@ -5,9 +5,9 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { NODE_TYPE } from '../algo.js';
-import { SUBJECTS, check, makeExam, makeSet, tooLong } from '../exercises.js';
-import { readBoolean, simplest } from '../maths.js';
+import { NODE_TYPE } from '../src/exercises/algo.js';
+import { SUBJECTS, check, makeExam, makeSet, tooLong } from '../src/exercises/exercises.js';
+import { readBoolean, simplest } from '../src/exercises/maths.js';
 
 const ASCII = { '−': '-', '×': '*', '·': '*', '√': 'Math.sqrt' };
 const toJs = (s) => s.replace(/[−×·√]/g, (c) => ASCII[c]).replace(/([⁰¹²³⁴-⁹])/g, (c) => `**${'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)}`).replace(/eˣ/g, 'Math.exp(x)').replace(/e\^\(/g, 'Math.exp(').replace(/\b(sin|cos)\(/g, 'Math.$1(').replace(/\bln\(/g, 'Math.log(')

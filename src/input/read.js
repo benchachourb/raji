@@ -1,8 +1,8 @@
 // Reads the text of a printed page from a photo, inside the browser. The engine (about 5 to 8 MB) loads on first use.
-import { clean, findCorners, sheetSize, straighten, tiltOf } from './assets/image.js';
-import { joinLines } from './study.js';
+import { clean, findCorners, sheetSize, straighten, tiltOf } from '../../assets/image.js';
+import { joinLines } from '../study/study.js';
 
-const WHOLE = [[0, 0], [1, 0], [1, 1], [0, 1]], FOLDER = new URL('ocr/', import.meta.url).href;
+const WHOLE = [[0, 0], [1, 0], [1, 1], [0, 1]], FOLDER = new URL('../../vendor/ocr/', import.meta.url).href;
 
 async function flatten(file) {
   const bitmap = await createImageBitmap(file), k = Math.min(1, 2600 / Math.max(bitmap.width, bitmap.height)), canvas = document.createElement('canvas');
@@ -42,7 +42,7 @@ async function readPages(files, progress) {
 /** language: 'ara', 'fra', 'eng', two joined by '+', or 'hand' for Arabic handwriting. progress(page, share) runs often. Returns [{ text, confidence, skipped }], or { failed } for a file that is not a picture. */
 export async function readPhotos(files, language, progress) {
   if (language === 'hand') return readPages(files, progress);
-  const { default: Tesseract } = await import('./ocr/tesseract.esm.min.js');
+  const { default: Tesseract } = await import('../../vendor/ocr/tesseract.esm.min.js');
   let page = 0;
   const worker = await Tesseract.createWorker(language.split('+'), 1, { workerPath: `${FOLDER}worker.min.js`, corePath: `${FOLDER}tesseract-core-simd-lstm.wasm.js`, langPath: FOLDER.slice(0, -1), workerBlobURL: false, gzip: true, logger: (m) => progress(page, m.status === 'recognizing text' ? m.progress : 0) });
   const out = [];

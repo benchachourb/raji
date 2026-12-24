@@ -1,7 +1,7 @@
 // The exercise screens: choose a subject and a level, answer, then see the solution step by step.
-import { el, icon, store } from './assets/base.js';
-import { circuit } from './circuit.js';
-import { SUBJECTS, check, makeExam, makeSet, tooLong } from './exercises.js';
+import { el, icon, store } from '../assets/base.js';
+import { circuit } from './exercises/circuit.js';
+import { SUBJECTS, check, makeExam, makeSet, tooLong } from './exercises/exercises.js';
 
 const TEXTS = {
   ar: { title: 'تمارين الإعلام الآلي', intro: 'للسنة الأولى جامعي، فصلًا بفصل حسب البرنامج الوطني (Licence Informatique). الأعداد تتغير كل مرة، والحل مشروح خطوة بخطوة. تعمل دون إنترنت.', count: (n) => `${n} نوعًا من التمارين`, full: 'تمرين كامل:', exam: 'اختبار السداسي: كل المحاور', finalExam: 'اختبار السنة: كل محاور السداسيين', examNote: 'سؤال من كل محور على الأقل. لا يظهر التصحيح حتى النهاية.', examName: 'اختبار', sendNext: 'سجّل وتابع', skip: 'تجاوز السؤال', mark: 'علامتك', yours: 'جوابك:', none: 'دون جواب', review: 'التصحيح', level: 'المستوى', levels: ['سهل', 'متوسط', 'صعب'], mix: 'تمارين مختلطة من هذا السداسي', semester: ['السداسي الأول', 'السداسي الثاني'], follow: 'حسب محاور البرنامج الوطني المعتمد في USTO وبقية الجامعات.', done: (a, b) => `${a} من ${b} صحيح`, back: 'كل المحاور', home: 'الرئيسية', answer: 'جوابك', check: 'تحقق', reveal: 'أظهر الحل', right: 'صحيح!', wrong: 'ليس صحيحًا. راجع حسابك وحاول مرة أخرى، أو أظهر الحل.', long: 'الدالة صحيحة، لكن يمكن اختصارها أكثر.', unread: 'لم أفهم طريقة الكتابة.', solution: 'الحل', result: 'الجواب:', next: 'التالي', finish: 'النتيجة', score: 'نتيجتك', scoreHelp: 'يُحسب الجواب الصحيح من أول محاولة.', again: 'تمارين جديدة', retry: 'تمرّن على ما أخطأت فيه', perfect: 'ممتاز، كل الأجوبة صحيحة من أول مرة!', weak: 'محاور تحتاج مراجعة',

@@ -100,10 +100,10 @@ export function lettersOf(scores, classes) {
 
 let model;
 async function load() {
-  const ort = await import('./hand/ort.js');
+  const ort = await import('../../vendor/hand/ort.js');
   ort.env.wasm.numThreads = 1; ort.env.wasm.proxy = true; // in a worker, so the page does not freeze
-  ort.env.wasm.wasmPaths = { wasm: new URL('hand/ort.wasm', import.meta.url).href };
-  return { ort, session: await ort.InferenceSession.create(new URL('hand/khatt.onnx', import.meta.url).href, { executionProviders: ['wasm'] }) };
+  ort.env.wasm.wasmPaths = { wasm: new URL('../../vendor/hand/ort.wasm', import.meta.url).href };
+  return { ort, session: await ort.InferenceSession.create(new URL('../../vendor/hand/khatt.onnx', import.meta.url).href, { executionProviders: ['wasm'] }) };
 }
 /** Reads a straight page from a canvas: { text, sure, skipped }. Lines the model is not sure of are counted and left out. progress(share) runs after each line. */
 export async function readHand(canvas, progress) {
