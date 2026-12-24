@@ -27,3 +27,4 @@ details summary{cursor:pointer;font-weight:700}details .task{margin-top:12px}
 .kinds button:focus-visible,.subjects button:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
 [dir=rtl] .subjects small[dir=ltr]{text-align:right}
 .study .back,.grades{animation:rise .25s ease-out}
+.options .right,.task .good,.card.good{animation:right .3s cubic-bezier(.22,1,.36,1)}@keyframes right{50%{transform:scale(1.03)}}
